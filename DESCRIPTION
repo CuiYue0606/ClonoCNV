@@ -1,0 +1,32 @@
+Package: ClonoCNV
+Type: Package
+Title: Clone-Aware Copy Number Inference from Single-Cell DNA Sequencing
+Version: 0.1.0
+Authors@R: person("Yue", "Cui", email = "yuecui@seu.edu.cn", role = c("aut", "cre"))
+Description: Counts reads in fixed-width genomic bins, imputes read depths
+    within cell groups, and detects shared breakpoints and absolute copy
+    numbers in shallow single-cell DNA sequencing data.
+License: file LICENSE
+Encoding: UTF-8
+Imports:
+    Biostrings,
+    GenomeInfoDb,
+    GenomicRanges,
+    glmnet,
+    igraph,
+    IRanges,
+    MASS,
+    Matrix,
+    mixtools,
+    parallel,
+    RANN,
+    Rsamtools,
+    rtracklayer,
+    S4Vectors,
+    stats,
+    tools,
+    utils,
+    withr
+URL: https://github.com/CuiYue0606/ClonoCNV
+BugReports: https://github.com/CuiYue0606/ClonoCNV/issues
+RoxygenNote: 7.3.2

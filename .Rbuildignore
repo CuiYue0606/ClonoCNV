@@ -1,0 +1,5 @@
+^\.gitignore$
+^examples$
+^reference$
+^results$
+^scripts$

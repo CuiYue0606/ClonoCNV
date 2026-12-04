@@ -14,7 +14,7 @@ Both matrices begin with `chr`, `start`, and `end`, followed by one column per c
 
 ## Quick start
 
-Install `mixtools` in R with `install.packages("mixtools")`. From the repository root, run [`bpDetect.R`](../scripts/bpDetect.R) with the supplied imputed matrix and observed counts. The third argument is the bin size in base pairs.
+Install the R dependencies with `install.packages(c("mixtools", "withr"))`. From the repository root, run [`bpDetect.R`](../scripts/bpDetect.R) with the supplied imputed matrix and observed counts. The third argument is the bin size in base pairs.
 
 ```sh
 Rscript scripts/bpDetect.R examples/Imputed-P3-hg19-200000bp.tsv examples/Readcount-P3-hg19-200000bp.tsv 200000 results/p3
@@ -34,7 +34,7 @@ The script writes the following files to `results/p3/` with the prefix `BpDetect
 
 ## Run imputation from observed counts
 
-To run [`imputation.R`](../scripts/imputation.R), install its R dependencies with `install.packages(c("RANN", "igraph", "glmnet"))`. Run the following commands from the repository root to generate an imputed matrix and use it for copy-number inference.
+To run [`imputation.R`](../scripts/imputation.R), install its R dependencies with `install.packages(c("RANN", "igraph", "glmnet", "withr"))`. Run the following commands from the repository root to generate an imputed matrix and use it for copy-number inference.
 
 ```sh
 Rscript scripts/imputation.R examples/Readcount-P3-hg19-200000bp.tsv results/p3-from-counts
