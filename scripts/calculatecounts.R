@@ -11,9 +11,9 @@
 # Pass the uncompressed FASTA used to align the BAM files as the third argument.
 # Put the annotation files in reference/ at the repository root, or in the
 # directory specified by CLONOCNV_REFERENCE_DIR.
-# hg19: ENCFF000EHH.bigWig, ENCFF001TDO.bed.gz
-# hg38: hg38.bigWig, ENCFF356LFX.bed.gz
-# hg38.bigWig is the hg38 mappability track used for the analysis.
+# hg19: hg19_mappability.bw, hg19_blacklist.bed.gz
+# hg38: hg38_mappability.bw, hg38_blacklist.bed.gz
+# The hg38 BigWig is the UCSC Umap 100-mer multi-read mappability track.
 # Only chr1-chr22, chrX and chrY present in the FASTA are used.
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -75,13 +75,8 @@ if (!nzchar(reference_dir)) {
 }
 reference_dir <- path.expand(reference_dir)
 
-if (hgref == "hg19") {
-  mappability_file <- file.path(reference_dir, "ENCFF000EHH.bigWig")
-  blacklist_file <- file.path(reference_dir, "ENCFF001TDO.bed.gz")
-} else {
-  mappability_file <- file.path(reference_dir, "hg38.bigWig")
-  blacklist_file <- file.path(reference_dir, "ENCFF356LFX.bed.gz")
-}
+mappability_file <- file.path(reference_dir, paste0(hgref, "_mappability.bw"))
+blacklist_file <- file.path(reference_dir, paste0(hgref, "_blacklist.bed.gz"))
 annotation_files <- c(mappability_file, blacklist_file)
 missing_ref <- annotation_files[file.access(annotation_files, mode = 4L) != 0L | dir.exists(annotation_files)]
 if (length(missing_ref) > 0L) {
