@@ -4,16 +4,36 @@ ClonoCNV is an R package for clone-aware copy number inference from shallow sing
 
 ## Installation
 
-Install ClonoCNV from GitHub. Include the Bioconductor repositories so the installer can resolve the BAM and genomic annotation dependencies.
+### 1. Install dependencies
+
+Install the required CRAN and Bioconductor packages in the R environment you will use for ClonoCNV.
 
 ```r
 install.packages(c("BiocManager", "remotes"))
 
+BiocManager::install(
+  c(
+    "RANN", "Matrix", "igraph", "glmnet", "withr", "MASS", "mixtools",
+    "Biostrings", "GenomeInfoDb", "GenomicRanges", "IRanges",
+    "Rsamtools", "rtracklayer", "S4Vectors"
+  ),
+  ask = FALSE,
+  update = FALSE
+)
+```
+
+### 2. Install ClonoCNV
+
+Once the dependencies are installed, run the following in the same R environment.
+
+```r
 remotes::install_github(
   "CuiYue0606/ClonoCNV",
-  repos = BiocManager::repositories(),
+  dependencies = FALSE,
   upgrade = "never"
 )
+
+library(ClonoCNV)
 ```
 
 ## Input files and functions
