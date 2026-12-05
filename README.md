@@ -1,6 +1,6 @@
 # ClonoCNV
 
-ClonoCNV is an R package for clone-aware copy-number inference from shallow single-cell DNA sequencing data. It counts aligned reads in genomic bins, imputes read depths within cell groups, and infers shared breakpoints and absolute copy numbers.
+ClonoCNV is an R package for clone-aware copy number inference from shallow single-cell DNA sequencing data. It counts aligned reads in genomic bins, imputes read depths within cell groups, and infers shared breakpoints and absolute copy numbers.
 
 ## Installation
 
